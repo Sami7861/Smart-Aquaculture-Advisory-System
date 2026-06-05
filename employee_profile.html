@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire HR Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-house-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="sidebar-title">SmartHire</div>
+                <div class="sidebar-subtitle">HR Management System</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('list_employees') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-users"></i></span>
+                            Employees
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('onboarding') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-door-open"></i></span>
+                            Onboarding
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('interview') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-video"></i></span>
+                            Interviews
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('hr_templates') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-file-alt"></i></span>
+                            Documents
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('mood_analytics') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-chart-line"></i></span>
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('hr_messages') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-envelope"></i></span>
+                            Messages
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button class="sidebar-logout" onclick="window.location.href='{{ url_for('logout') }}';">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search employees, documents, or actions...">
+                </div>
+                <div class="date-display" id="currentDate">
+                    Loading...
+                </div>
+            </header>
+
+            <!-- ROOM ENERGY CARDS - HR Metrics -->
+            <section class="room-energy-cards">
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Total Employees</h3>
+                    <div class="room-value">{{ total_employees or 0 }}</div>
+                    <div class="room-unit">Active Staff</div>
+                </div>
+                
+                <div class="room-card emphasized">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Onboarding</h3>
+                    <div class="room-value">{{ onboarding_count or 0 }}</div>
+                    <div class="room-unit">New Hires</div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Tasks</h3>
+                    <div class="room-value">{{ pending_tasks or 0 }}</div>
+                    <div class="room-unit">Pending</div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Interviews</h3>
+                    <div class="room-value">{{ completed_interviews or 0 }}</div>
+                    <div class="room-unit">Completed</div>
+                </div>
+            </section>
+
+            <!-- INFO WIDGETS -->
+            <section class="info-widgets">
+            </section>
+
+            <!-- SPENDING BAR CHART - HR Analytics -->
+            <section class="spending-chart">
+                <h3 class="chart-title">Weekly HR Activities</h3>
+                <div class="chart-container">
+                    <div class="chart-bars">
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 60%;"></div>
+                                <div class="chart-bar water" style="height: 40%;"></div>
+                                <div class="chart-bar gas" style="height: 30%;"></div>
+                            </div>
+                            <div class="day-label">Mon</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 80%;"></div>
+                                <div class="chart-bar water" style="height: 50%;"></div>
+                                <div class="chart-bar gas" style="height: 45%;"></div>
+                            </div>
+                            <div class="day-label">Tue</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 70%;"></div>
+                                <div class="chart-bar water" style="height: 60%;"></div>
+                                <div class="chart-bar gas" style="height: 55%;"></div>
+                            </div>
+                            <div class="day-label">Wed</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 90%;"></div>
+                                <div class="chart-bar water" style="height: 70%;"></div>
+                                <div class="chart-bar gas" style="height: 60%;"></div>
+                            </div>
+                            <div class="day-label">Thu</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 85%;"></div>
+                                <div class="chart-bar water" style="height: 65%;"></div>
+                                <div class="chart-bar gas" style="height: 50%;"></div>
+                            </div>
+                            <div class="day-label">Fri</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 40%;"></div>
+                                <div class="chart-bar water" style="height: 30%;"></div>
+                                <div class="chart-bar gas" style="height: 25%;"></div>
+                            </div>
+                            <div class="day-label">Sat</div>
+                        </div>
+                        <div class="day-group">
+                            <div class="day-bars">
+                                <div class="chart-bar electricity" style="height: 30%;"></div>
+                                <div class="chart-bar water" style="height: 20%;"></div>
+                                <div class="chart-bar gas" style="height: 15%;"></div>
+                            </div>
+                            <div class="day-label">Sun</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HR SPECIFIC CONTENT -->
+            <section class="hr-content-section">
+                <div class="row g-3">
+                    <!-- Quick Actions -->
+                    <div class="col-12">
+                        <h5 class="text-primary mb-3">Quick Actions</h5>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <a href="{{ url_for('add_employee') }}" class="btn btn-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-user-plus fa-2x mb-2"></i>
+                                    Add Employee
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('onboarding') }}" class="btn btn-success w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-door-open fa-2x mb-2"></i>
+                                    Onboarding
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('interview') }}" class="btn btn-info w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-video fa-2x mb-2"></i>
+                                    Interviews
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('hr_templates') }}" class="btn btn-warning w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-file-alt fa-2x mb-2"></i>
+                                    Documents
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Recent Activity</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                {% if recent_activities %}
+                                    {% for activity in recent_activities[:5] %}
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <strong>{{ activity.title }}</strong>
+                                            <div class="text-muted small">{{ activity.type|title }}</div>
+                                        </div>
+                                        <small class="text-muted">{{ activity.date }}</small>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">No recent activity</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Events -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Upcoming Events</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                {% if onboarding_count and onboarding_count > 0 %}
+                                <div class="alert alert-info">
+                                    <i class="fas fa-user-plus"></i> {{ onboarding_count }} employees awaiting onboarding
+                                </div>
+                                {% endif %}
+                                {% if pending_tasks and pending_tasks > 0 %}
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-tasks"></i> {{ pending_tasks }} pending tasks
+                                </div>
+                                {% endif %}
+                                {% if not (onboarding_count and onboarding_count > 0 or pending_tasks and pending_tasks > 0) %}
+                                <p class="text-muted">No upcoming events</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    {{ user.full_name[0].upper() if user.full_name else 'H' }}
+                </div>
+                <div class="user-greeting">Welcome {{ user.full_name.split(' ')[0] if user.full_name else 'HR Manager' }}!</div>
+                <div class="user-name">HR Manager</div>
+            </div>
+            
+            <!-- My Devices - HR Tools -->
+            <div class="devices-section">
+                <h4 class="devices-title">HR Tools</h4>
+                <div class="devices-grid">
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('add_employee') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="device-name">Add Staff</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('interview') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="device-name">Interviews</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('hr_templates') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="device-name">Templates</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('mood_analytics') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="device-name">Analytics</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add interactivity for search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const searchTerm = e.target.value.toLowerCase();
+                        if (searchTerm.includes('employee')) {
+                            window.location.href = '{{ url_for("list_employees") }}';
+                        } else if (searchTerm.includes('document') || searchTerm.includes('template')) {
+                            window.location.href = '{{ url_for("hr_templates") }}';
+                        } else if (searchTerm.includes('interview')) {
+                            window.location.href = '{{ url_for("interview") }}';
+                        } else if (searchTerm.includes('onboard')) {
+                            window.location.href = '{{ url_for("onboarding") }}';
+                        }
+                    }
+                });
+            }
+            
+            // Update date in real-time
+            function updateDate() {
+                const now = new Date();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateString = now.toLocaleDateString('en-US', options);
+                const dateElement = document.getElementById('currentDate');
+                if (dateElement) {
+                    dateElement.textContent = dateString;
+                }
+            }
+            
+            // Update date immediately and then every minute
+            updateDate();
+            setInterval(updateDate, 60000); // Update every minute
+        });
+
+        // Animate charts on load
+        window.addEventListener('load', function() {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.transition = 'all 0.5s ease';
+                }, index * 50);
+            });
+        });
+    </script>
+</body>
+</html>

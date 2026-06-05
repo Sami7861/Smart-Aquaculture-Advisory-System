@@ -1,0 +1,577 @@
+{% extends "employee_base.html" %}
+
+{% block title %}Offboarding - SmartHire AI{% endblock %}
+
+{% block page_content %}
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1">
+                        <i class="bi bi-box-arrow-right me-2"></i>Employee Offboarding
+                    </h1>
+                    <p class="text-muted mb-0">Complete the offboarding process and ensure all requirements are met</p>
+                </div>
+                <a href="{{ url_for('employee_dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if user.status in ['Offboarding', 'Pre-Offboarding', 'Pre Offboarding', 'pre_offboarding', 'offboarding'] %}
+    <!-- Offboarding Progress -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-dark bg-opacity-25 border-secondary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 mb-0">Offboarding Progress</h2>
+                        {% if checklist %}
+                        <span class="badge bg-primary">{{ "%.0f"|format(checklist.get_progress()) }}% Complete</span>
+                        {% else %}
+                        <span class="badge bg-primary">Not Started</span>
+                        {% endif %}
+                    </div>
+                    <div class="progress mb-3" style="height: 10px;">
+                        {% if checklist %}
+                        {% set progress_width = checklist.get_progress() %}
+                        <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" 
+                             style="width: {{ progress_width }}%;" aria-valuenow="{{ progress_width }}" 
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        {% else %}
+                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 0%;" aria-valuenow="0" 
+                             aria-valuemin="0" aria-valuemax="100"></div>
+                        {% endif %}
+                    </div>
+                    <div class="row text-center">
+                        <div class="col">
+                            <div class="{% if checklist and checklist.get_progress() > 0 %}text-success{% else %}text-muted{% endif %}">
+                                <i class="bi bi-{% if checklist and checklist.get_progress() > 0 %}check-circle-fill{% else %}circle{% endif %} fs-4"></i>
+                            </div>
+                            <small>Initiated</small>
+                        </div>
+                        <div class="col">
+                            <div class="{% if checklist and checklist.get_progress() > 0 and checklist.get_progress() < 100 %}text-primary{% else %}text-muted{% endif %}">
+                                <i class="bi bi-{% if checklist and checklist.get_progress() > 0 and checklist.get_progress() < 100 %}arrow-right-circle-fill{% else %}circle{% endif %} fs-4"></i>
+                            </div>
+                            <small>In Progress</small>
+                        </div>
+                        <div class="col">
+                            <div class="{% if checklist and checklist.get_progress() >= 50 %}text-warning{% else %}text-muted{% endif %}">
+                                <i class="bi bi-{% if checklist and checklist.get_progress() >= 50 %}half-circle{% else %}circle{% endif %} fs-4"></i>
+                            </div>
+                            <small>Pending</small>
+                        </div>
+                        <div class="col">
+                            <div class="{% if checklist and checklist.get_progress() >= 75 %}text-info{% else %}text-muted{% endif %}">
+                                <i class="bi bi-{% if checklist and checklist.get_progress() >= 75 %}clock-fill{% else %}circle{% endif %} fs-4"></i>
+                            </div>
+                            <small>Final Review</small>
+                        </div>
+                        <div class="col">
+                            <div class="{% if checklist and checklist.get_progress() == 100 %}text-success{% else %}text-muted{% endif %}">
+                                <i class="bi bi-{% if checklist and checklist.get_progress() == 100 %}check-circle-fill{% else %}circle{% endif %} fs-4"></i>
+                            </div>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Employee Credentials Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-dark bg-opacity-25 border-secondary">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-person-badge me-2"></i>Employee Credentials
+                        <span class="badge bg-info ms-2">{{ offboarding.user.status or 'Active' }}</span>
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <!-- Debug info -->
+                    <div class="alert alert-info small">
+                        <strong>Debug:</strong> User = {{ offboarding.user.full_name if offboarding.user else 'None' }}, 
+                        Status = {{ offboarding.status }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="avatar-lg me-3">
+                                    <div class="avatar-title bg-primary bg-opacity-10 text-primary rounded-circle">
+                                        {{ offboarding.user.full_name|first|upper }}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">{{ offboarding.user.full_name }}</h5>
+                                    <p class="text-muted mb-0 small">{{ offboarding.user.position or 'Employee' }} &middot; {{ offboarding.user.department or 'General' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Employee ID</small>
+                                    <strong>{{ offboarding.user.employee_id or 'N/A' }}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Email</small>
+                                    <strong>{{ offboarding.user.email }}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Phone</small>
+                                    <strong>{{ offboarding.user.phone or 'N/A' }}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Exit Date</small>
+                                    <strong>{{ offboarding.exit_date.strftime('%b %d, %Y') if offboarding.exit_date else 'Not set' }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            {% if user.status in ['Offboarding', 'Pre-Offboarding', 'Pre Offboarding', 'pre_offboarding', 'offboarding'] %}
+            <!-- Offboarding Tasks Section -->
+            <div class="card bg-dark bg-opacity-25 border-secondary mb-4">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-tasks me-2"></i>Offboarding Tasks
+                        {% if checklist %}
+                        <span class="badge bg-info ms-2">{{ checklist.tasks|selectattr('is_completed', 'equalto', false)|list|length }} Pending</span>
+                        {% endif %}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    {% if checklist and checklist.tasks %}
+                    <!-- Progress Overview -->
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h5 class="text-light mb-2">Your Offboarding Progress</h5>
+                            <div class="progress bg-dark bg-opacity-50 mb-2" style="height: 10px;">
+                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" 
+                                     data-progress="{{ checklist.get_progress() }}"
+                                     aria-valuenow="{{ checklist.get_progress() }}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">{{ "%.0f"|format(checklist.get_progress()) }}% Complete</small>
+                                {% set pending_count = checklist.tasks|selectattr('is_completed', 'equalto', false)|list|length %}
+                                {% if pending_count > 0 %}
+                                <small class="text-warning">
+                                    <i class="fas fa-exclamation-triangle me-1"></i> {{ pending_count }} task{{ 's' if pending_count > 1 else '' }} pending
+                                </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                                <div class="border-end pe-3 me-3">
+                                    <h6 class="text-light mb-1">{{ checklist.tasks|length }}</h6>
+                                    <small class="text-muted">Total Tasks</small>
+                                </div>
+                                <div class="border-end pe-3 me-3">
+                                    <h6 class="text-success mb-1">{{ checklist.tasks|selectattr('is_completed', 'equalto', true)|list|length }}</h6>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                                <div class="border-end pe-3 me-3">
+                                    <h6 class="text-warning mb-1">{{ checklist.tasks|selectattr('is_completed', 'equalto', false)|list|length }}</h6>
+                                    <small class="text-muted">Pending</small>
+                                </div>
+                                <div>
+                                    <h6 class="text-info mb-1">{{ (now() - checklist.created_at).days if checklist.created_at else 0 }}</h6>
+                                    <small class="text-muted">Days Since Start</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Due Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in checklist.tasks %}
+                                <tr class="task-item" data-status="{{ 'completed' if task.is_completed else 'pending' }}" data-task-id="{{ task.id }}">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="form-check me-3">
+                                                <input class="form-check-input task-checkbox" type="checkbox" 
+                                                       id="task{{ task.id }}" 
+                                                       data-task-id="{{ task.id }}" 
+                                                       {{ 'checked' if task.is_completed else '' }}>
+                                                <label class="form-check-label" for="task{{ task.id }}">
+                                                    {{ task.task_name }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        {% if task.task_description %}
+                                        <small class="text-muted d-block">{{ task.task_description }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if task.is_completed %}
+                                        <span class="badge bg-success bg-opacity-25 text-success">
+                                            <i class="fas fa-check-circle me-1"></i> Completed
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-secondary bg-opacity-25 text-muted">
+                                            <i class="fas fa-clock me-1"></i> Pending
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if task.priority == 'high' %}
+                                        <span class="badge bg-danger">High</span>
+                                        {% elif task.priority == 'medium' %}
+                                        <span class="badge bg-warning">Medium</span>
+                                        {% else %}
+                                        <span class="badge bg-info">Low</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if task.due_date %}
+                                        <span>{{ task.due_date.strftime('%b %d') }}</span>
+                                        {% else %}
+                                        <span>TBD</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button class="btn btn-sm btn-outline-primary task-action" 
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#taskModal" 
+                                                    data-task="{{ task.task_name|tojson }}" 
+                                                    data-task-id="{{ task.id }}" 
+                                                    data-action="view-details">
+                                                <i class="bi bi-eye"></i> Details
+                                            </button>
+                                            {% if not task.is_completed %}
+                                            <button class="btn btn-sm btn-success task-action" 
+                                                    data-task-id="{{ task.id }}" 
+                                                    data-action="mark-complete">
+                                                <i class="bi bi-check"></i> Complete
+                                            </button>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-clipboard-check fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Offboarding Tasks Assigned</h5>
+                        <p class="text-muted">Your offboarding tasks will appear here once assigned by HR.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <!-- Not Offboarding Message -->
+            <div class="card bg-dark bg-opacity-25 border-secondary mb-4">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-info-circle fa-3x text-info mb-3"></i>
+                    <h4 class="text-light">Not Currently Offboarding</h4>
+                    <p class="text-muted">This page is only accessible for employees who are in the offboarding process.</p>
+                    <p class="text-muted">If you believe this is an error, please contact HR for assistance.</p>
+                    <a href="{{ url_for('employee_dashboard') }}" class="btn btn-primary mt-3">
+                        <i class="bi bi-house me-2"></i>Return to Dashboard
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-4">
+            <!-- Additional Employee Details -->
+            <div class="card bg-dark bg-opacity-25 border-secondary mb-4">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-info-circle me-2"></i>Additional Details
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <small class="text-muted">Hire Date</small>
+                            <div class="fw-bold">{{ offboarding.user.hire_date.strftime('%b %d, %Y') if offboarding.user.hire_date else 'N/A' }}</div>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <small class="text-muted">Manager</small>
+                            <div class="fw-bold">
+                                {% if offboarding.manager %}
+                                    {{ offboarding.manager.full_name }}
+                                {% else %}
+                                    Not assigned
+                                {% endif %}
+                            </div>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <small class="text-muted">Username</small>
+                            <div class="fw-bold">{{ offboarding.user.username }}</div>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary">
+                            <small class="text-muted">Account Status</small>
+                            <div class="fw-bold">
+                                {% if offboarding.user.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="card bg-dark bg-opacity-25 border-secondary mb-4">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-folder me-2"></i>Documents
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        {% for document in offboarding.documents %}
+                        <div class="list-group-item list-group-item-action bg-transparent text-light border-secondary">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    {% if document.file_name.endswith('.pdf') %}
+                                        <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                    {% elif document.file_name.endswith(('.doc', '.docx')) %}
+                                        <i class="bi bi-file-earmark-word text-primary me-2"></i>
+                                    {% else %}
+                                        <i class="bi bi-file-earmark-text me-2"></i>
+                                    {% endif %}
+                                    {{ document.document_type or document.file_name }}
+                                    {% if document.status != 'approved' %}
+                                        <span class="badge bg-{{ 'warning' if document.status == 'pending' else 'info' }} text-dark ms-2">
+                                            {{ document.status|title }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                {% if document.status == 'approved' %}
+                                    <a href="{{ url_for('download_document', doc_id=document.id) }}" class="badge bg-success text-decoration-none">Download</a>
+                                {% else %}
+                                    <i class="bi bi-lock text-muted"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="list-group-item bg-transparent text-light border-secondary text-center py-4">
+                            <i class="bi bi-folder2-open text-muted mb-2 d-block" style="font-size: 2rem;"></i>
+                            <p class="text-muted mb-0">No documents available</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {% if user.status in ['Offboarding', 'Pre-Offboarding', 'Pre Offboarding', 'pre_offboarding', 'offboarding'] %}
+            <!-- No Dues Status -->
+            <div class="card bg-dark bg-opacity-25 border-secondary mb-4">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-clipboard2-check me-2"></i>No Dues Status
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small">Clearance Progress</span>
+                            <span class="small">3 of 5 departments</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 60%;" 
+                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center">
+                            <span>IT Department</span>
+                            <span class="badge bg-success">Cleared</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center">
+                            <span>Finance</span>
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center">
+                            <span>HR</span>
+                            <span class="badge bg-success">Cleared</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center">
+                            <span>Admin</span>
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-secondary d-flex justify-content-between align-items-center">
+                            <span>Facilities</span>
+                            <span class="badge bg-success">Cleared</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Final Settlement -->
+            <div class="card bg-dark bg-opacity-25 border-secondary">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-cash-coin me-2"></i>Final Settlement
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Your final settlement will be processed after all clearances are completed.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Basic Salary</span>
+                            <span>₹85,000.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Leave Balance</span>
+                            <span>+ ₹39,310.34</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Notice Period</span>
+                            <span>- ₹0.00</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Net Payable</span>
+                            <span>₹124,310.34</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-text mb-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Payment will be processed to your registered bank account within 7 working days of your last working day.
+                    </div>
+                    
+                    <button class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#bankDetailsModal">
+                        <i class="bi bi-pencil-square me-1"></i> Verify Bank Details
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Bank Details Modal -->
+<div class="modal fade" id="bankDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark text-light">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">Bank Account Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Account Holder Name</label>
+                    <input type="text" class="form-control bg-dark text-light" value="{{ offboarding.user.full_name }}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Bank Name</label>
+                    <input type="text" class="form-control bg-dark text-light" value="HDFC Bank" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Account Number</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-dark text-light" value="XXXXXX7890" readonly>
+                        <button class="btn btn-outline-secondary" type="button" id="showAccountNumber">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">IFSC Code</label>
+                    <input type="text" class="form-control bg-dark text-light" value="HDFC0001234" readonly>
+                </div>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    To update your bank details, please contact HR directly.
+                </div>
+            </div>
+            <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Toggle account number visibility
+        const showAccountBtn = document.getElementById('showAccountNumber');
+        if (showAccountBtn) {
+            showAccountBtn.addEventListener('click', function() {
+                const accountInput = this.previousElementSibling;
+                if (accountInput.type === 'password') {
+                    accountInput.type = 'text';
+                    this.innerHTML = '<i class="bi bi-eye-slash"></i>';
+                } else {
+                    accountInput.type = 'password';
+                    this.innerHTML = '<i class="bi bi-eye"></i>';
+                }
+            });
+        }
+        
+        // Handle asset return checkboxes
+        const assetCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="asset"]');
+        assetCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('tr');
+                if (row) {
+                    const statusBadge = row.querySelector('.badge');
+                    if (this.checked) {
+                        statusBadge.textContent = 'Marked for return';
+                        statusBadge.className = 'badge bg-info';
+                    } else {
+                        statusBadge.textContent = 'To be returned';
+                        statusBadge.className = 'badge bg-warning text-dark';
+                    }
+                }
+            });
+        });
+        
+        // Handle form submission
+        const exitForm = document.querySelector('form');
+        if (exitForm) {
+            exitForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Add form submission logic here
+                const toast = new bootstrap.Toast(document.getElementById('saveToast'));
+                toast.show();
+            });
+        }
+    });
+</script>
+{% endblock %}

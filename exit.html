@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - SmartHire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-house-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="sidebar-title">Employee Portal</div>
+                <div class="sidebar-subtitle">SmartHire System</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_dashboard') }}" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="fas fa-home"></i></span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_profile') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-user"></i></span>
+                            My Profile
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_mood_tracking') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-heart"></i></span>
+                            Mood Tracking
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_interview') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-video"></i></span>
+                            Interviews
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_messages') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-envelope"></i></span>
+                            Messages
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="{{ url_for('employee_documents') }}" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-file-alt"></i></span>
+                            Documents
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button class="sidebar-logout" onclick="window.location.href='{{ url_for('logout') }}';">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search your tasks, messages, or documents...">
+                </div>
+                <div class="date-display" id="currentDate">
+                    Loading...
+                </div>
+            </header>
+
+            <!-- ROOM ENERGY CARDS - Employee Stats -->
+            <section class="room-energy-cards">
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">My Tasks</h3>
+                    <div class="room-value">{{ pending_tasks or 5 }}</div>
+                    <div class="room-unit">Pending</div>
+                </div>
+                
+                <div class="room-card emphasized">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Mood Score</h3>
+                    <div class="room-value">{{ mood_score or 8 }}</div>
+                    <div class="room-unit">Today</div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Interviews</h3>
+                    <div class="room-value">{{ upcoming_interviews or 0 }}</div>
+                    <div class="room-unit">Scheduled</div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-header">
+                        <div class="room-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    <h3 class="room-name">Messages</h3>
+                    <div class="room-value">{{ unread_messages or 2 }}</div>
+                    <div class="room-unit">Unread</div>
+                </div>
+            </section>
+
+            <!-- INFO WIDGETS -->
+            <section class="info-widgets">
+            </section>
+
+            <!-- EMPLOYEE SPECIFIC CONTENT -->
+            <section class="employee-content-section">
+                <!-- Welcome Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="user-avatar me-3" style="width: 60px; height: 60px;">
+                                {{ user.full_name[0].upper() if user and user.full_name else 'E' }}
+                            </div>
+                            <div>
+                                <h4 class="mb-1">Welcome back, {{ user.full_name or user.username }}!</h4>
+                                <p class="text-muted mb-0">Here's what's happening with your onboarding journey today.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <h5 class="text-primary mb-3">Quick Actions</h5>
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <a href="{{ url_for('employee_mood_tracking') }}" class="btn btn-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-heart fa-2x mb-2"></i>
+                                    Mood Check
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('employee_interview') }}" class="btn btn-success w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-video fa-2x mb-2"></i>
+                                    Interviews
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('employee_messages') }}" class="btn btn-info w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-envelope fa-2x mb-2"></i>
+                                    Messages
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="{{ url_for('employee_documents') }}" class="btn btn-warning w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                    <i class="fas fa-file-alt fa-2x mb-2"></i>
+                                    Documents
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Tasks -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">My Tasks</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    {% if onboarding_count and onboarding_count > 0 %}
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="bi bi-person-plus text-warning me-2"></i>
+                                            Onboarding
+                                        </div>
+                                        <span class="text-warning fw-bold">{{ onboarding_count }}</span>
+                                    </div>
+                                    {% endif %}
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-video text-success me-2"></i>
+                                            Schedule technical interview
+                                        </div>
+                                        <span class="badge bg-info">Today</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-heart text-danger me-2"></i>
+                                            Submit daily mood check
+                                        </div>
+                                        <span class="badge bg-success">Done</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">Recent Messages</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <strong>HR Team</strong>
+                                                <div class="text-muted small">Welcome to SmartHire! Your onboarding process has begun.</div>
+                                            </div>
+                                            <small class="text-muted">2h ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <strong>Manager</strong>
+                                                <div class="text-muted small">Looking forward to working with you!</div>
+                                            </div>
+                                            <small class="text-muted">1d ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    {{ user.full_name[0].upper() if user and user.full_name else 'E' }}
+                </div>
+                <div class="user-greeting">Welcome {{ user.full_name.split(' ')[0] if user and user.full_name else 'Employee' }}!</div>
+                <div class="user-name">Employee</div>
+            </div>
+            
+            <!-- My Tools -->
+            <div class="devices-section">
+                <h4 class="devices-title">My Tools</h4>
+                <div class="devices-grid">
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('employee_mood_tracking') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="device-name">Mood</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('employee_interview') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="device-name">Interview</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('employee_messages') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="device-name">Messages</div>
+                    </div>
+                    <div class="device-tile" onclick="window.location.href='{{ url_for('employee_documents') }}';">
+                        <div class="device-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="device-name">Documents</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add interactivity for search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const searchTerm = e.target.value.toLowerCase();
+                        if (searchTerm.includes('mood')) {
+                            window.location.href = '{{ url_for("employee_mood_tracking") }}';
+                        } else if (searchTerm.includes('interview')) {
+                            window.location.href = '{{ url_for("employee_interview") }}';
+                        } else if (searchTerm.includes('message')) {
+                            window.location.href = '{{ url_for("employee_messages") }}';
+                        } else if (searchTerm.includes('document')) {
+                            window.location.href = '{{ url_for("employee_documents") }}';
+                        }
+                    }
+                });
+            }
+            
+            // Update date in real-time
+            function updateDate() {
+                const now = new Date();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateString = now.toLocaleDateString('en-US', options);
+                const dateElement = document.getElementById('currentDate');
+                if (dateElement) {
+                    dateElement.textContent = dateString;
+                }
+            }
+            
+            // Update date immediately and then every minute
+            updateDate();
+            setInterval(updateDate, 60000); // Update every minute
+        });
+    </script>
+</body>
+</html>

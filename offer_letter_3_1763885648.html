@@ -1,0 +1,896 @@
+/* Modern Smart Home Dashboard - Exact Specifications */
+
+/* CSS Variables - Soft Pastel Color Palette */
+:root {
+    /* Colors */
+    --dark-royal-blue: #1e3a8a;
+    --sidebar-blue: #2563eb;
+    --card-bg: #ffffff;
+    --main-bg: #f8fafc;
+    --accent-blue: #3b82f6;
+    --light-blue: #dbeafe;
+    --pastel-green: #86efac;
+    --pastel-orange: #fbbf24;
+    --pastel-purple: #c4b5fd;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-light: #94a3b8;
+    --border-light: #e2e8f0;
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+}
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-weight: 400;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Main Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--main-bg);
+}
+
+/* LEFT SIDEBAR - Dark Royal Blue */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, var(--dark-royal-blue) 0%, var(--sidebar-blue) 100%);
+    border-radius: 0 var(--radius-2xl) var(--radius-2xl) 0;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+/* House Icon at Top */
+.sidebar-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.sidebar-house-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    color: white;
+    font-size: 24px;
+}
+
+/* Navigation Items */
+.sidebar-nav {
+    list-style: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.sidebar-nav-item {
+    margin-bottom: var(--spacing-sm);
+}
+
+.sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.sidebar-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar-nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.sidebar-nav-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Logout Button */
+.sidebar-logout {
+    margin-top: auto;
+    padding: var(--spacing-md);
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.sidebar-logout:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+    flex: 1;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* TOP HEADER - White Background */
+.top-header {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-sm);
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--main-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+    flex: 0 0 300px;
+    border: 1px solid var(--border-light);
+}
+
+.search-icon {
+    color: var(--text-light);
+    margin-right: var(--spacing-md);
+}
+
+.search-input {
+    border: none;
+    background: none;
+    outline: none;
+    flex: 1;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.search-input::placeholder {
+    color: var(--text-light);
+}
+
+/* Date Display */
+.date-display {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ROOM ENERGY CARDS - Top Row */
+.room-energy-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.room-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Bedroom Card - Emphasized */
+.room-card.emphasized {
+    background: linear-gradient(135deg, var(--accent-blue), var(--sidebar-blue));
+    color: white;
+}
+
+.room-card.emphasized .room-name,
+.room-card.emphasized .room-value {
+    color: white;
+}
+
+.room-card.emphasized .room-unit {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.room-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--light-blue);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue);
+    font-size: 20px;
+}
+
+.room-card.emphasized .room-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.room-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.room-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: var(--spacing-sm) 0;
+}
+
+.room-unit {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* INFO WIDGETS - Middle Section */
+.info-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.info-widget {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.info-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.widget-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    color: white;
+    font-size: 24px;
+}
+
+.widget-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.widget-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Light Intensity Semicircle */
+.light-meter {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    margin: var(--spacing-md) auto;
+    overflow: hidden;
+}
+
+.light-meter-bg {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 180deg,
+        var(--border-light) 0deg,
+        var(--border-light) 360deg
+    );
+    top: 60px;
+}
+
+.light-meter-fill {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 180deg,
+        var(--pastel-orange) 0deg,
+        var(--pastel-orange) 216deg,
+        var(--border-light) 216deg
+    );
+    top: 60px;
+}
+
+.light-meter-center {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    top: 70px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.light-percentage {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* SPENDING BAR CHART - Bottom */
+.spending-chart {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+}
+
+.chart-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.chart-container {
+    position: relative;
+    height: 200px;
+    margin-top: var(--spacing-lg);
+}
+
+.chart-bars {
+    display: flex;
+    justify-content: space-around;
+    height: 160px;
+    align-items: flex-end;
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-lg);
+}
+
+.day-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.day-bars {
+    display: flex;
+    gap: 2px;
+    width: 100%;
+    height: 120px;
+    align-items: flex-end;
+}
+
+.chart-bar {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    transition: all 0.3s ease;
+}
+
+.chart-bar.electricity {
+    background: linear-gradient(to top, var(--accent-blue), #60a5fa);
+}
+
+.chart-bar.water {
+    background: linear-gradient(to top, #06b6d4, #67e8f9);
+}
+
+.chart-bar.gas {
+    background: linear-gradient(to top, var(--pastel-orange), #fcd34d);
+}
+
+.day-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* RIGHT SIDEBAR PANEL */
+.right-sidebar {
+    width: 280px;
+    background-color: var(--card-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* User Profile */
+.user-profile {
+    text-align: center;
+}
+
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pastel-purple), var(--light-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    color: white;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.user-greeting {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.user-name {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* My Devices Section */
+.devices-section {
+    margin-top: var(--spacing-lg);
+}
+
+.devices-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.device-tile {
+    background: var(--main-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-light);
+}
+
+.device-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+    background: var(--light-blue);
+}
+
+.device-icon {
+    font-size: 24px;
+    margin-bottom: var(--spacing-sm);
+    color: var(--accent-blue);
+}
+
+.device-tile:hover .device-icon {
+    color: var(--sidebar-blue);
+}
+
+.device-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.device-tile:hover .device-name {
+    color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 240px;
+    }
+    
+    .right-sidebar {
+        width: 240px;
+    }
+    
+    .room-energy-cards {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    
+    .info-widgets {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+        padding: var(--spacing-lg);
+    }
+    
+    .main-content {
+        padding: var(--spacing-md);
+    }
+    
+    .right-sidebar {
+        width: 100%;
+    }
+    
+    .top-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        align-items: stretch;
+    }
+    
+    .search-container {
+        flex: 1;
+        max-width: none;
+    }
+    
+    .room-energy-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-widgets {
+        grid-template-columns: 1fr;
+    }
+    
+    .devices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.bg-primary { background-color: var(--accent-blue); }
+.bg-light { background-color: var(--main-bg); }
+
+/* Override Dark Theme - Ensure Light UI */
+body,
+html {
+    background-color: var(--main-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Force Light Theme for All Bootstrap Components */
+.card,
+.btn,
+.form-control,
+.alert,
+.modal-content,
+.dropdown-menu,
+.navbar,
+.pagination,
+.badge,
+.list-group-item,
+.table,
+.thead,
+.tbody {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-light) !important;
+}
+
+/* Override Dark Text Elements */
+.text-light,
+.text-white {
+    color: var(--text-primary) !important;
+}
+
+/* Override Dark Backgrounds */
+.bg-dark,
+.bg-secondary {
+    background-color: var(--card-bg) !important;
+}
+
+/* Override Bootstrap Dark Mode */
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--main-bg) !important;
+    --bs-body-color: var(--text-primary) !important;
+    --bs-emphasis-color: var(--text-primary) !important;
+}
+
+/* Additional Dark Theme Overrides */
+.bg-dark.bg-opacity-25 {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-light) !important;
+}
+
+.border-secondary {
+    border-color: var(--border-light) !important;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Override any inline dark styles */
+[style*="background-color: #1a1a1a"],
+[style*="background-color: #2d2d2d"] {
+    background-color: var(--card-bg) !important;
+}
+
+[style*="color: #f8f9fa"],
+[style*="color: #adb5bd"] {
+    color: var(--text-primary) !important;
+}
+
+/* Ensure smart home dashboard takes precedence */
+.dashboard-container,
+.dashboard-wrapper,
+.main-content,
+.sidebar,
+.right-sidebar {
+    background-color: var(--main-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Override any remaining dark mode elements */
+.btn-dark {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+    color: white !important;
+}
+
+.btn-outline-dark {
+    border-color: var(--accent-blue) !important;
+    color: var(--accent-blue) !important;
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--accent-blue) !important;
+    color: white !important;
+}
+
+/* Role Selection Page - Override */
+body.role-selection .dashboard-container {
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--main-bg) 0%, var(--border-light) 100%);
+}
+
+body.role-selection .sidebar,
+body.role-selection .right-sidebar {
+    display: none;
+}
+
+body.role-selection .main-content {
+    padding: var(--spacing-2xl);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.role-selection-header {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.role-selection-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.role-selection-header p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.role-selection-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    align-items: center;
+}
+
+.role-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.role-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--pastel-green));
+}
+
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-blue);
+}
+
+.role-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-lg);
+    background: linear-gradient(135deg, var(--accent-blue), var(--pastel-green));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+}
+
+.role-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.role-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.5;
+}
+
+.role-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: var(--spacing-lg);
+    padding: 0;
+}
+
+.role-features li {
+    padding: var(--spacing-sm) 0;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 13px;
+}
+
+.role-features li::before {
+    content: '✓';
+    color: var(--pastel-green);
+    font-weight: bold;
+}
+
+.role-btn {
+    background: linear-gradient(135deg, var(--accent-blue), var(--pastel-green));
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.role-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
